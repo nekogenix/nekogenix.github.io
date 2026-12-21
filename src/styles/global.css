@@ -1320,7 +1320,7 @@ dialog .icon-button:hover {
 .article-prose section {
   scroll-margin-top: 120px;
 }
-.article-prose section + section {
+.article-prose > section ~ section {
   margin-top: 40px;
   padding-top: 35px;
   border-top: 1px solid var(--wiki-border, #e0d5de);
@@ -1357,6 +1357,59 @@ dialog .icon-button:hover {
   margin-top: 22px;
   font-size: 13px;
   color: var(--wiki-accent, #724e6a);
+}
+.install-guide {
+  max-width: 800px;
+}
+.install-guide .article-prose section {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--wiki-border, #e0d5de);
+}
+.install-guide summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 18px;
+  list-style: none;
+}
+.install-guide summary::-webkit-details-marker {
+  display: none;
+}
+.install-guide summary h2 {
+  font-size: clamp(17px, 2vw, 20px);
+  margin: 0;
+}
+.install-guide summary .icon {
+  flex: none;
+  transition: transform 200ms ease;
+}
+.install-guide summary .icon,
+.install-guide summary:hover,
+.install-guide details[open] summary,
+.install-guide li::marker,
+.install-guide .inline-link {
+  color: var(--wiki-accent, #814b74);
+}
+.install-guide details[open] {
+  padding-bottom: 24px;
+}
+.install-guide details[open] .icon {
+  transform: rotate(180deg);
+}
+.install-guide details ol {
+  padding-left: 1.6em;
+}
+.install-guide li {
+  padding-left: 0.4em;
+}
+.install-guide li::marker,
+.install-guide strong {
+  font-weight: 700;
+}
+.install-guide strong {
+  color: var(--wiki-text, var(--ink));
 }
 .article-toc {
   position: sticky;

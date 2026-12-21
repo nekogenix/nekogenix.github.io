@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  collapsible: boolean;
+}
+
+const { id, title, collapsible } = Astro.props;
+---
+
+<section id={id}>
+  {collapsible ? (
+    <details>
+      <summary>
+        <h2>{title}</h2>
+        <Icon name="down" />
+      </summary>
+      <slot />
+    </details>
+  ) : (
+    <>
+      <h2>{title}</h2>
+      <slot />
+    </>
+  )}
+</section>
+
+<script>
+  function showLinkedGuide() {
+    const guide = document.querySelector<HTMLDetailsElement>(
+      '.install-guide section:target > details',
+    );
+    if (guide && !guide.open) {
+      guide.open = true;
+      guide.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
+
+  document.addEventListener('astro:page-load', showLinkedGuide);
+  window.addEventListener('hashchange', showLinkedGuide);
+  document.addEventListener('astro:before-swap', ({ newDocument }) => {
+    const guide = newDocument.querySelector('.install-guide');
+    if (!guide) return;
+    for (const section of document.querySelectorAll(
+      '.install-guide section:has(> details[open])',
+    )) {
+      guide.querySelector(`#${section.id} > details`)?.setAttribute('open', '');
+    }
+  });
+</script>

@@ -2,7 +2,12 @@ export const locales = ['en', 'uk', 'ru'] as const;
 export type Locale = (typeof locales)[number];
 export const languageNames = { en: 'English', uk: 'Українська', ru: 'Русский' };
 export const repository = 'https://github.com/nekogenix/nekogenix-mod';
-export const version = '1.0.0-alpha.1';
+export const version = '1.0.0-beta.1';
+export const minecraftVersion = '1.21.1';
+export const downloads = {
+  nekogenix: `${repository}/releases`,
+  neoforge: 'https://neoforged.net/',
+};
 
 export function isLocale(value: unknown): value is Locale {
   return locales.some((locale) => locale === value);
@@ -41,7 +46,7 @@ export const copy = {
     },
     wikiTitle: 'Nekogenix guides',
     wikiIntro:
-      'Installation, recipes, transformation, abilities, cat skins and settings.',
+      'Installation, recipes, transformation, abilities, cat skins, settings and commands.',
     wikiEyebrow: 'THE NEKOGENIX WIKI',
     browse: 'Browse all guides',
     theme: 'Theme',
@@ -49,6 +54,9 @@ export const copy = {
     darkTheme: 'Dark',
     articles: 'guides',
     versionNote: 'Written for',
+    copyCommand: 'Copy command',
+    commandCopied: 'Command copied',
+    copyManually: 'Select the command and copy it manually.',
     source: 'Mod source',
     top: 'Back to top',
     recipe: 'Crafting',
@@ -233,7 +241,7 @@ export const copy = {
     },
     wikiTitle: 'Посібники з Nekogenix',
     wikiIntro:
-      'Установлення, рецепти, перетворення, здібності, котячі скіни та налаштування.',
+      'Установлення, рецепти, перетворення, здібності, котячі скіни, налаштування й команди.',
     wikiEyebrow: 'ВІКІ NEKOGENIX',
     browse: 'Усі посібники',
     theme: 'Тема',
@@ -241,6 +249,9 @@ export const copy = {
     darkTheme: 'Темна',
     articles: 'посібників',
     versionNote: 'Для версії',
+    copyCommand: 'Скопіювати команду',
+    commandCopied: 'Команду скопійовано',
+    copyManually: 'Виділіть команду й скопіюйте її вручну.',
     source: 'Код мода',
     top: 'На початок',
     recipe: 'Виготовлення',
@@ -428,7 +439,7 @@ export const copy = {
     },
     wikiTitle: 'Руководства по Nekogenix',
     wikiIntro:
-      'Установка, рецепты, превращение, способности, кошачьи скины и настройки.',
+      'Установка, рецепты, превращение, способности, кошачьи скины, настройки и команды.',
     wikiEyebrow: 'ВИКИ NEKOGENIX',
     browse: 'Все руководства',
     theme: 'Тема',
@@ -436,6 +447,9 @@ export const copy = {
     darkTheme: 'Тёмная',
     articles: 'руководств',
     versionNote: 'Для версии',
+    copyCommand: 'Скопировать команду',
+    commandCopied: 'Команда скопирована',
+    copyManually: 'Выделите команду и скопируйте её вручную.',
     source: 'Код мода',
     top: 'Наверх',
     recipe: 'Создание',

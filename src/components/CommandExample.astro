@@ -1,0 +1,122 @@
+---
+import { copy, type Locale } from '../data/site';
+import Icon from './Icon.astro';
+import Inline from './Inline.astro';
+
+interface Props {
+  example: string;
+  description: string;
+  locale: Locale;
+}
+
+const { example, description, locale } = Astro.props;
+const t = copy[locale];
+---
+
+<wiki-command>
+  <div class="command-line">
+    <code>{example}</code>
+    <button
+      type="button"
+      hidden
+      aria-label={t.copyCommand}
+      title={t.copyCommand}
+      data-copied={t.commandCopied}
+      data-fallback={t.copyManually}
+    >
+      <Icon name="copy" />
+      <Icon name="check" />
+    </button>
+  </div>
+  <span role="status" class="sr-only"></span>
+  <p>
+    <Inline text={description} locale={locale} />
+  </p>
+</wiki-command>
+
+<script>
+  customElements.define(
+    'wiki-command',
+    class extends HTMLElement {
+      connectedCallback() {
+        const code = this.querySelector('code')!;
+        const button = this.querySelector('button')!;
+        const status = this.querySelector<HTMLElement>('[role="status"]')!;
+        let timer: number;
+        button.hidden = false;
+        button.onclick = async () => {
+          window.clearTimeout(timer);
+          try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.classList.add('copied');
+            status.classList.add('sr-only');
+            status.textContent = button.dataset.copied!;
+            timer = window.setTimeout(() => {
+              button.classList.remove('copied');
+              status.textContent = '';
+            }, 1800);
+          } catch {
+            button.classList.remove('copied');
+            window.getSelection()?.selectAllChildren(code);
+            status.classList.remove('sr-only');
+            status.textContent = button.dataset.fallback!;
+          }
+        };
+      }
+    },
+  );
+</script>
+
+<style>
+  wiki-command {
+    display: block;
+    margin-top: 22px;
+  }
+  .command-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--wiki-panel, #fff);
+    border: 1px solid var(--wiki-border, #ded0da);
+    padding-left: 14px;
+    min-height: 46px;
+    margin-bottom: 8px;
+  }
+  code {
+    color: var(--wiki-accent, #814b74);
+    font:
+      600 14px/1.6 ui-monospace,
+      Consolas,
+      monospace;
+    overflow-wrap: anywhere;
+    user-select: all;
+    padding-block: 9px;
+  }
+  button {
+    align-self: stretch;
+    flex: 0 0 44px;
+    border: 0;
+    border-left: 1px solid var(--wiki-border, #ded0da);
+    background: transparent;
+    color: var(--wiki-muted, #776775);
+  }
+  button:hover,
+  button.copied {
+    color: var(--wiki-accent, #814b74);
+    background: var(--wiki-hover, #efe5ed);
+  }
+  button :global(svg) {
+    width: 18px;
+    height: 18px;
+    margin: auto;
+  }
+  button:not(.copied) :global(svg:last-child),
+  button.copied :global(svg:first-child) {
+    display: none;
+  }
+  [role='status'] {
+    font-size: 13px;
+    color: var(--wiki-accent, #814b74);
+  }
+</style>
