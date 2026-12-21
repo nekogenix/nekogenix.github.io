@@ -69,6 +69,7 @@ test('each locale has complete interface copy and the same wiki structure', () =
       sections: page.sections.map((section) => ({
         id: section.id,
         recipes: section.recipes,
+        commands: section.commands?.map((command) => command.example),
         paragraphs: section.paragraphs?.length,
         list: section.list?.length,
         ordered: section.ordered,

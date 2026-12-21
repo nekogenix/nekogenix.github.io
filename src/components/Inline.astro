@@ -10,6 +10,7 @@ const { text, locale, externalNewTab = false } = Astro.props;
 ---
 
 {inlineParts(text).map((part) => {
+  if (part.strong) return <strong>{part.text}</strong>;
   if (!part.target) return part.text;
   const [page, anchor] = part.target.split('#');
   const href =

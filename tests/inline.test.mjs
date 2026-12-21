@@ -1,6 +1,18 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { inlineParts, inlineText } from '../src/lib/inline.ts';
+import { repository } from '../src/data/site.ts';
+
+test('installation links let players choose a release and keep search text plain', () => {
+  const step = 'Move [Nekogenix](nekogenix) into **mods**.';
+  assert.equal(inlineText(step), 'Move Nekogenix into mods.');
+  assert.deepEqual(inlineParts(step)[3], { text: 'mods', strong: true });
+  assert.equal(inlineParts(step)[1].target, `${repository}/releases`);
+  assert.equal(
+    inlineParts('[Installer](neoforge)')[0].target,
+    'https://neoforged.net/',
+  );
+});
 
 test('inline links preserve prose, translated labels and section targets', () => {
   const value =

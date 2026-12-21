@@ -1,6 +1,12 @@
 ---
 import { articles, type Article } from '../data/wiki';
-import { copy, pathFor, version, type Locale } from '../data/site';
+import {
+  copy,
+  pathFor,
+  minecraftVersion,
+  version,
+  type Locale,
+} from '../data/site';
 import Shot from './Shot.astro';
 import Icon from './Icon.astro';
 import Recipe from './Recipe.astro';
@@ -8,6 +14,9 @@ import LaboratoryFlow from './LaboratoryFlow.astro';
 import Inline from './Inline.astro';
 import { imageLabels } from '../data/images';
 import WikiTheme from './WikiTheme.astro';
+import WikiSection from './WikiSection.astro';
+import CommandExample from './CommandExample.astro';
+import KitPreview from './KitPreview.astro';
 import Advancements from './Advancements.astro';
 interface Props {
   locale: Locale;
@@ -22,6 +31,7 @@ const index = article
   : -1;
 const previous = pages[index - 1];
 const next = pages[index + 1];
+const installation = article?.slug === 'getting-started';
 ---
 
 <div class="wiki-topline">
@@ -30,9 +40,11 @@ const next = pages[index + 1];
       <Icon name="arrow" />
       {t.back}
     </a>
-    <span>
-      {t.versionNote} {version} · 1.21.1
-    </span>
+    {!installation && (
+      <span>
+        {t.versionNote} {version} · {minecraftVersion}
+      </span>
+    )}
   </div>
 </div>
 <div class="wiki-shell container">
@@ -69,23 +81,34 @@ const next = pages[index + 1];
   </aside>
   <div class="wiki-content">
     {article ? (
-      <div class="article-layout">
+      <div class={installation ? 'install-guide' : 'article-layout'}>
         <article class="article-prose">
           <header class="article-header">
             <p class="eyebrow">{t.groups[article.group]}</p>
             <h1>{article.title}</h1>
             <p class="article-description">{article.description}</p>
+            {article.slug === 'commands' && <KitPreview locale={locale} />}
           </header>
-          {article.image && (
+          {article.image && !installation && (
             <Shot name={article.image} alt={shots[article.image]!} />
           )}
           {article.sections.map((section) => (
-            <section id={section.id}>
-              <h2>{section.title}</h2>
+            <WikiSection
+              id={section.id}
+              title={section.title}
+              collapsible={installation}
+            >
               {section.paragraphs?.map((paragraph) => (
                 <p>
-                  <Inline text={paragraph} locale={locale} />
+                  <Inline
+                    text={paragraph}
+                    locale={locale}
+                    externalNewTab={installation}
+                  />
                 </p>
+              ))}
+              {section.commands?.map((command) => (
+                <CommandExample {...command} locale={locale} />
               ))}
               {section.list && (
                 <Fragment>
@@ -93,7 +116,11 @@ const next = pages[index + 1];
                     <ol>
                       {section.list.map((item) => (
                         <li>
-                          <Inline text={item} locale={locale} />
+                          <Inline
+                            text={item}
+                            locale={locale}
+                            externalNewTab={installation}
+                          />
                         </li>
                       ))}
                     </ol>
@@ -101,7 +128,11 @@ const next = pages[index + 1];
                     <ul>
                       {section.list.map((item) => (
                         <li>
-                          <Inline text={item} locale={locale} />
+                          <Inline
+                            text={item}
+                            locale={locale}
+                            externalNewTab={installation}
+                          />
                         </li>
                       ))}
                     </ul>
@@ -110,7 +141,11 @@ const next = pages[index + 1];
               )}
               {section.notice && (
                 <p class="notice">
-                  <Inline text={section.notice} locale={locale} />
+                  <Inline
+                    text={section.notice}
+                    locale={locale}
+                    externalNewTab={installation}
+                  />
                 </p>
               )}
               {section.recipes?.map((recipe) => (
@@ -123,8 +158,11 @@ const next = pages[index + 1];
               {section.image && (
                 <Shot name={section.image} alt={shots[section.image]!} />
               )}
-            </section>
+            </WikiSection>
           ))}
+          {installation && article.image && (
+            <Shot name={article.image} alt={shots[article.image]!} />
+          )}
           <nav class="article-pagination" aria-label={t.browse}>
             {previous && (
               <a href={pathFor(locale, `wiki/${previous.slug}`)}>
@@ -140,13 +178,15 @@ const next = pages[index + 1];
             )}
           </nav>
         </article>
-        <nav class="article-toc" aria-label={t.contents}>
-          <h2>{t.contents}</h2>
-          {article.sections.map((section) => (
-            <a href={`#${section.id}`}>{section.title}</a>
-          ))}
-          <a href="#main">↑ {t.top}</a>
-        </nav>
+        {!installation && (
+          <nav class="article-toc" aria-label={t.contents}>
+            <h2>{t.contents}</h2>
+            {article.sections.map((section) => (
+              <a href={`#${section.id}`}>{section.title}</a>
+            ))}
+            <a href="#main">↑ {t.top}</a>
+          </nav>
+        )}
       </div>
     ) : (
       <>

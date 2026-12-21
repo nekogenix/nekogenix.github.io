@@ -20,6 +20,10 @@ export const GET: APIRoute = ({ params }) => {
             [
               section.title,
               ...(section.paragraphs ?? []),
+              ...(section.commands?.flatMap(({ example, description }) => [
+                example,
+                description,
+              ]) ?? []),
               ...(section.list ?? []),
               section.notice ?? '',
               ...(section.advancements

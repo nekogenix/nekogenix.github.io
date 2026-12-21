@@ -3,76 +3,72 @@
     "slug": "getting-started",
     "group": "start",
     "title": "Install Nekogenix",
-    "description": "Installation with Minecraft Launcher, Prism Launcher, Modrinth App and CurseForge App.",
+    "description": "Nekogenix runs on Minecraft: Java Edition with NeoForge. Choose a release that matches the Minecraft version you play.",
     "image": "getting-started",
     "sections": [
       {
         "id": "requirements",
-        "title": "Before you start",
-        "list": [
-          "A Microsoft account with access to Minecraft Java Edition.",
-          "A Nekogenix release compatible with your profile’s Minecraft version. Other mods in that profile must also support its Minecraft version and NeoForge."
-        ],
-        "notice": "Before adding mods to an existing world, close the game and copy its folder from saves to a separate backup location."
+        "title": "If you already have a world",
+        "paragraphs": [
+          "Open **Singleplayer**, select your world and click **Edit → Make Backup**. Then close the game.",
+          "You can keep your existing NeoForge profile. If you use Fabric or Forge, create a separate profile with NeoForge."
+        ]
       },
       {
         "id": "official-launcher",
-        "title": "Official Minecraft Launcher",
-        "list": [
-          "In [Minecraft Launcher](https://www.minecraft.net/en-us/download), open Minecraft: Java Edition → Installations and select the profile you want to use. If you do not have one yet, create it with New installation for a Minecraft version supported by the mod.",
-          "Check that a compatible NeoForge version is installed. If needed, close the launcher, download the matching installer from [NeoForge](https://neoforged.net/), open it with Java and select Install client → Proceed. The [NeoForge guide](https://docs.neoforged.net/user/docs/) covers Java requirements; launch the matching vanilla Minecraft version once if the installer requests it.",
-          "Open the profile’s three-dot menu → Edit. In Version, select the compatible NeoForge entry if it is not already selected. Enable the Modded filter in Installations if the profile is hidden.",
-          "Check Game directory in the profile settings: this is where its mods and worlds are stored. Keep the directory used by your existing profile. If the field is empty, the profile uses the default .minecraft directory.",
-          "Save the settings and use the folder button beside this profile in Installations to open its game directory. Open mods, or create that folder if it is missing.",
-          "Copy the downloaded Nekogenix JAR and any required dependency JARs into mods. Leave the mod files directly in that folder, without extracting them.",
-          "Select this profile in the launcher and start the game."
+        "title": "Minecraft Launcher",
+        "paragraphs": [
+          "If your profile already has a compatible version of NeoForge, start at step 4."
         ],
-        "ordered": true
+        "list": [
+          "Open **Minecraft: Java Edition → Installations** in the [Minecraft Launcher](https://www.minecraft.net/en-us/download). If you’ve never launched the Minecraft version you need, click **New installation**, select it under **Version** and launch the game once to reach the main menu.",
+          "Close the game and the launcher. Select your Minecraft version on the [NeoForge website](neoforge), then download and run the installer. If it won’t open, check [which version of Java you need](https://docs.neoforged.net/user/docs/).",
+          "Select **Install client → Proceed**. Once the installation finishes, reopen the launcher.",
+          "Go to **Installations**. For a new game, select the NeoForge profile. For an existing world, click **… → Edit** on your usual profile. Select NeoForge under **Version**, leave **Game Directory** unchanged and click **Save**.",
+          "Click the folder icon next to your profile. Open the **mods** folder or create it if it’s missing.",
+          "Find your Minecraft version on the [Nekogenix releases page](nekogenix). Under **Assets**, download the **.jar** file and move it into **mods** without unzipping it.",
+          "Return to the launcher and click **Play** on that profile."
+        ],
+        "ordered": true,
+        "notice": "Can’t see NeoForge? Turn on the **Modded** filter under **Installations**."
       },
       {
         "id": "prism-launcher",
         "title": "Prism Launcher",
         "list": [
-          "Select the instance you want to use in [Prism Launcher](https://prismlauncher.org/download/). If you do not have one yet, use Add Instance and choose a compatible Minecraft version and NeoForge.",
-          "Right-click the instance → Edit → Version. Check its Minecraft and NeoForge versions against the Nekogenix release requirements. If NeoForge is missing, install it from this tab.",
-          "In the same editor, open Mods. Drag the downloaded Nekogenix JAR into the list and add any required dependency JARs in the same way.",
-          "Check that the added mods appear in the list and their checkboxes are enabled.",
-          "Close the editor and launch this instance."
+          "Select your instance in [Prism Launcher](https://prismlauncher.org/download/). To create one, click **Add Instance**, choose your Minecraft version and **NeoForge**, then click **OK**.",
+          "Open **Edit → Version**. Click **Install NeoForge** if it’s missing. To update it, select NeoForge and click **Change version**.",
+          "Open **Mods → Download Mods** and select **CurseForge** on the left.",
+          "Search for **Nekogenix**, select a release for your Minecraft version and click **Select mod for download → OK**.",
+          "Once the download finishes, close the editor and double-click your instance to play."
         ],
-        "ordered": true
+        "ordered": true,
+        "notice": "If the file isn’t listed, find the release on [GitHub](nekogenix). Download the **.jar** under **Assets** and drag it into **Edit → Mods**."
       },
       {
         "id": "modrinth",
         "title": "Modrinth App",
         "list": [
-          "Open the instance you want to use in [Modrinth App](https://modrinth.com/app). If you do not have one yet, use Create instance → Custom setup and choose a compatible Minecraft version and NeoForge.",
-          "In the instance settings, check the Minecraft version, Loader and Loader version against the Nekogenix release requirements. Wait for any pending game or loader installation to finish.",
-          "From the instance’s action menu, choose Open folder. Open mods, creating the folder if necessary, and copy in the Nekogenix JAR plus any required dependency JARs.",
-          "Return to the instance’s Content tab. Check that the added mods are listed and enabled.",
-          "Click Play for this instance."
+          "Open **Library** in the [Modrinth App](https://modrinth.com/app) and select your instance. To create one, click **Create instance → Custom setup**, choose your Minecraft version and **NeoForge**, then click **Create**.",
+          "Open **Installation** in your instance settings. Set **Loader** to **NeoForge** and choose a **Loader version** compatible with your Nekogenix release.",
+          "Find the [Nekogenix release](nekogenix) for your Minecraft version and download the **.jar** file under **Assets**.",
+          "Click **… → Open folder** on your instance. Open the **mods** folder or create it if it’s missing.",
+          "Move the downloaded **.jar** file into **mods** and click **Play** in Modrinth."
         ],
-        "ordered": true
+        "ordered": true,
+        "notice": "Editing a locked modpack? Duplicate it first. In the copy’s settings, select **Installation → Unlink instance**. The original will still receive updates."
       },
       {
         "id": "curseforge",
         "title": "CurseForge App",
         "list": [
-          "In [CurseForge App](https://www.curseforge.com/download/app), open Minecraft → My Modpacks and select your profile. If you do not have one yet, click Create and choose a compatible Minecraft version and NeoForge.",
-          "Check the profile’s Minecraft and NeoForge versions against the Nekogenix release requirements. Wait for any pending installation to finish.",
-          "Click Add More Content. If the button is missing, open the profile’s three-dot menu → Profile Options, enable Allow content management for this profile and click Done.",
-          "Search for Nekogenix and click Install next to it. The catalogue shows files compatible with the profile’s Minecraft version and mod loader.",
-          "Wait for the installation to finish. Nekogenix will appear in the profile’s installed mods.",
-          "Click Play for this profile. If Minecraft Launcher opens, launch the profile prepared by CurseForge."
+          "Open **Minecraft → My Modpacks** in the [CurseForge App](https://www.curseforge.com/download/app) and select your profile. To create one, click **Create**, choose your Minecraft version and **NeoForge**, then click **Create**.",
+          "Click **Add More Content** in your profile and search for **Nekogenix**.",
+          "Click **Install** next to the mod. For a specific release, choose it from the [files on CurseForge](https://www.curseforge.com/minecraft/mc-mods/nekogenix/files/all) and click **Install → Select a profile**.",
+          "Return to your profile and click **Play**. If the Minecraft Launcher opens, click **Play** again."
         ],
-        "ordered": true
-      },
-      {
-        "id": "server",
-        "title": "Play on a server",
-        "paragraphs": [
-          "Install Nekogenix in your launcher using one of the methods above. Use the Minecraft version, NeoForge build and Nekogenix release required by the server.",
-          "The server owner also needs a NeoForge server with the matching Nekogenix JAR and required server dependencies in its mods folder. Stop the server before changing these files."
-        ]
+        "ordered": true,
+        "notice": "Can’t see **Add More Content**? Open **… → Profile Options**, enable **Allow content management for this profile** and click **Done**."
       }
     ],
     "related": ["recipes", "laboratory", "transformation"]
@@ -259,7 +255,7 @@
         "list": [
           "Prepare a [Neko Injection](wiki/laboratory), food and a safe place to wait.",
           "Hold the injection in your main hand. Hold Use Item (right mouse button by default) until the animation finishes.",
-          "The used syringe remains in your hand and Neko Sickness begins. Wait for the transformation stages below."
+          "The syringe stays in your hand. Check your active effects for Neko Sickness."
         ],
         "notice": "The needle causes a little damage. Recover your health before injecting.",
         "ordered": true
@@ -271,10 +267,10 @@
           "A single dose takes about 81 minutes of play to complete."
         ],
         "list": [
-          "Neko Sickness — 1 minute.",
-          "Three ability stages — 20 minutes each. Agility, Feline Vision and Soft Paws appear in a random order.",
-          "Cat Transformation — 20 minutes. This is the stage when you can stop and stay a neko.",
-          "Cat form — the transformation is complete and Feline Scent becomes available."
+          "Neko Sickness lasts 1 minute.",
+          "Neko Transformation has three stages of 20 minutes each. You gain Feline Agility, Feline Vision and Soft Paw Pads in random order, one at the end of each stage.",
+          "Cat Transformation lasts 20 minutes. This is your chance to [stay a neko](wiki/transformation#stabilize).",
+          "When the effect ends, you become a cat and gain [Feline Scent](wiki/abilities#scent)."
         ],
         "ordered": true
       },
@@ -283,7 +279,7 @@
         "title": "Transform faster with two injections",
         "paragraphs": [
           "Put one Neko Injection in each hand. Hold Use Item, then also hold Attack (left mouse button by default) until both injections finish.",
-          "Sickness lasts 3 minutes; each ability stage and Cat Transformation lasts 5 minutes. The total is about 23 minutes."
+          "With two injections, Neko Sickness lasts 3 minutes. You gain an ability every 5 minutes, then Cat Transformation takes another 5 minutes. That’s about 23 minutes in total."
         ]
       },
       {
@@ -301,16 +297,16 @@
         "id": "stabilize",
         "title": "Stop and stay a neko",
         "paragraphs": [
-          "Wait until all three abilities have appeared and the Cat Transformation effect is active. Use the Crystallizing Injection before that effect ends. You will permanently stay a neko with your acquired abilities.",
-          "This choice is permanent: another Neko Injection will not resume the process. Once you are fully a cat, this injection cannot turn you back."
+          "Wait for Cat Transformation to appear in your active effects. Use the Crystallizing Injection before the timer runs out. You’ll keep your ears and all three abilities.",
+          "Another Neko Injection won’t restart the transformation. If you’ve already become a cat, the Crystallizing Injection can’t turn you back."
         ],
-        "notice": "Crystallization lasts 60 seconds, sharply slows movement and can kill you. Drink the prepared milk to remove this effect. Drinking Sweet Amethyst itself does not stop transformation."
+        "notice": "Drink [milk](wiki/questions#milk) right after the injection. It removes Crystallization, which slows you down for 60 seconds and can kill you."
       },
       {
         "id": "lives",
         "title": "Nine lives",
         "paragraphs": [
-          "You receive nine feline lives when Cat Transformation begins. In Survival, the first eight deaths preserve your feline state; the ninth returns you to human form. Dying earlier in the process cancels the transformation."
+          "You get nine lives when Cat Transformation begins. If you die before then, the transformation stops and you’ll need a new injection. In Survival, you keep your form through the first eight deaths. The ninth turns you back into a human."
         ],
         "notice": "Hardcore still ends on death, even if you have feline lives remaining."
       }
@@ -335,16 +331,22 @@
     "slug": "abilities",
     "group": "play",
     "title": "Use feline abilities",
-    "description": "Double jump, feline vision, soft paws, scent and the effects of water and rain.",
-    "image": "abilities",
+    "description": "Double jumps, mid-air attacks, feline vision, fall damage, scent and how to stay dry.",
     "sections": [
       {
         "id": "agility",
         "title": "Double-jump and faster movement",
         "paragraphs": [
-          "Agility doubles your sprinting and sneaking speed. Jump from the ground, then press Jump again while you are still rising to make a second, stronger leap."
+          "Feline Agility doubles your sprinting and sneaking speed. Jump from the ground, then press Jump again within a second while you’re still in the air."
         ],
         "notice": "Keep your hunger above three drumsticks to double-jump."
+      },
+      {
+        "id": "attack",
+        "title": "Attack after a double jump",
+        "paragraphs": [
+          "After a double jump, hit an enemy on the way down. The blow knocks back other enemies within three blocks of your target. Critical hits during the descent deal 20% more damage than usual."
+        ]
       },
       {
         "id": "vision",
@@ -358,7 +360,7 @@
         "id": "paws",
         "title": "Land safely with Soft Paws",
         "paragraphs": [
-          "Soft Paws reduces fall damage by 75%. Once you reach neko form, falls of less than ten blocks deal no damage. Higher falls can still hurt."
+          "Soft Paw Pads reduce fall damage by 75%. Once you reach neko form, you can fall from less than ten blocks without taking damage. Higher falls can still hurt."
         ]
       },
       {
@@ -378,9 +380,10 @@
         "id": "wetness",
         "title": "Water and rain",
         "paragraphs": [
-          "Water and rain give neko players Heavy Ears and cats Heavy Fur. While wet, you lose the extra sprinting and sneaking speed. Your other feline abilities stay with you.",
-          "Get out of the water or take cover from the rain. You dry off in 10 seconds; getting wet again restarts the wait."
-        ]
+          "Water and rain give you Heavy Ears as a neko or Heavy Fur as a cat. Both cancel your extra sprinting and sneaking speed. With Heavy Fur, you can still swim but you can’t sprint in water.",
+          "Get out of the water and take shelter from the rain. You’ll dry off in 10 seconds."
+        ],
+        "notice": "Wear a helmet with Aqua Affinity and boots with Depth Strider together. This removes Heavy Ears or Heavy Fur immediately and keeps you dry even underwater."
       }
     ],
     "related": ["transformation", "cat-life", "settings"]
@@ -389,7 +392,7 @@
     "slug": "cat-life",
     "group": "play",
     "title": "Play as a cat",
-    "description": "Equipment, movement, food and creatures in cat form.",
+    "description": "Equipment, movement, food, gifts from villagers and encounters with other creatures.",
     "image": "cat-life",
     "sections": [
       {
@@ -410,16 +413,25 @@
         "id": "food",
         "title": "Choose food",
         "paragraphs": [
-          "From neko form onward, raw meat is as nourishing as cooked meat. Raw chicken no longer causes Hunger. Many plant foods are less filling, and hunger depletes more slowly."
+          "Once you become a neko, raw meat, cod and salmon fill you up as much as their cooked versions. Raw chicken no longer causes Hunger. Many plant foods are less filling, but you get hungry more slowly."
         ],
         "notice": "Avoid cakes, cookies and other sweets, just as you would avoid rotten flesh and other harmful food in normal gameplay."
+      },
+      {
+        "id": "villagers",
+        "title": "Gifts from villagers",
+        "paragraphs": [
+          "Hungry in cat form? Stand within four blocks of a villager with a profession. If they can see you, they may feed you. You don’t need to open the trading screen.",
+          "Each villager remembers your trades with them. The more you trade with the same villager, the more often they feed you and the better the food gets. You might get a tropical fish at first and a steak later on.",
+          "A baby villager may jump up and toss you a poppy, even if you’re full."
+        ]
       },
       {
         "id": "creatures",
         "title": "Creepers, phantoms and kittens",
         "paragraphs": [
-          "Creepers avoid you once you are a neko, and phantoms no longer spawn for you.",
-          "In full cat form, another player can feed you raw cod or salmon. Two fed cat players, or a fed cat player and a tamed cat, can breed and have a kitten."
+          "Once you become a neko, creepers avoid you, stray cats stop running away from you and phantoms no longer spawn for you.",
+          "To have a kitten, ask another player to feed you raw cod or raw salmon in cat form. Have them feed another cat player or an adult tamed cat as well. If the tamed cat is sitting, get it to stand up. Stay close together until the kitten appears."
         ]
       }
     ],
@@ -521,6 +533,114 @@
     "related": ["abilities", "cat-skins", "cat-life"]
   },
   {
+    "slug": "commands",
+    "group": "reference",
+    "title": "Commands",
+    "description": "Change your form, skip a transformation stage or give yourself abilities and items.",
+    "sections": [
+      {
+        "id": "help",
+        "title": "Using commands",
+        "paragraphs": [
+          "Enable cheats in singleplayer. On a server, commands require operator level 2 or higher by default. Server admins can grant access to individual commands.",
+          "Paste an example into chat. **@s** targets you. Replace it with a player’s name to target them instead."
+        ],
+        "commands": [
+          {
+            "example": "/nekogenix help",
+            "description": "Lists the commands. You can also type **/nekogenix** on its own."
+          },
+          {
+            "example": "/nekogenix status",
+            "description": "Shows your current phase, elapsed time in ticks, abilities, remaining lives and whether accelerated mode is on."
+          }
+        ]
+      },
+      {
+        "id": "phase",
+        "title": "Change your form",
+        "commands": [
+          {
+            "example": "/nekogenix phase set @s cat",
+            "description": "Turns you into a cat immediately. Replace **cat** with one of these values to choose a different form or [stage](wiki/transformation#stages)."
+          }
+        ],
+        "list": [
+          "**neko** gives you ears and all three abilities. You’ll stay a neko.",
+          "**human** returns you to human form.",
+          "**shock** starts Neko Sickness, the first effect after an injection.",
+          "**transforming** starts the three stages that unlock your abilities.",
+          "**cat_transforming** starts the final countdown before you become a cat."
+        ],
+        "notice": "Setting a phase resets the timer and turns off accelerated mode. It also sets your abilities and lives to the defaults for that phase."
+      },
+      {
+        "id": "progress",
+        "title": "Control the transformation",
+        "commands": [
+          {
+            "example": "/nekogenix progress next @s",
+            "description": "Advances to the next stage. As a human, you’ll start transforming. This has no effect if you’ve already become a cat or chosen to stay a neko."
+          },
+          {
+            "example": "/nekogenix progress set @s 600",
+            "description": "Sets the time elapsed in this phase to 600 ticks, or 30 seconds. You can enter 0 to 72,000 ticks, up to the last tick of this phase. Use **progress next** to finish it."
+          },
+          {
+            "example": "/nekogenix accelerate @s true",
+            "description": "Turns on [accelerated transformation](wiki/transformation#paired). Replace **true** with **false** to restore normal timing. This only works during a transformation."
+          },
+          {
+            "example": "/nekogenix stabilize @s",
+            "description": "Stops the transformation and leaves you as a neko. Use it while **Cat Transformation** is active, before you become a cat."
+          }
+        ]
+      },
+      {
+        "id": "abilities",
+        "title": "Give or remove abilities",
+        "paragraphs": [
+          "Wait until you’ve become a cat or chosen to stay a neko before changing your [abilities](wiki/abilities)."
+        ],
+        "commands": [
+          {
+            "example": "/nekogenix ability grant @s vision",
+            "description": "Gives you Feline Vision. Replace **vision** with **agility** for Feline Agility, **paws** for Soft Paw Pads or **all** for all three."
+          },
+          {
+            "example": "/nekogenix ability revoke @s vision",
+            "description": "Removes Feline Vision. The same values work here. [Feline Scent](wiki/abilities#scent) comes with cat form and can’t be toggled with these commands."
+          }
+        ]
+      },
+      {
+        "id": "lives",
+        "title": "Lives and reset",
+        "commands": [
+          {
+            "example": "/nekogenix lives set @s 9",
+            "description": "Sets your [remaining lives](wiki/transformation#lives) to nine. Choose a number from 1 to 9. This works during **Cat Transformation**, as a neko or as a cat."
+          },
+          {
+            "example": "/nekogenix reset @s",
+            "description": "Returns you to human form and clears your transformation progress, feline abilities and remaining lives."
+          }
+        ]
+      },
+      {
+        "id": "kit",
+        "title": "Get items",
+        "commands": [
+          {
+            "example": "/nekogenix kit @s",
+            "description": "Gives you a set of items from Nekogenix."
+          }
+        ]
+      }
+    ],
+    "related": ["transformation", "abilities", "laboratory"]
+  },
+  {
     "slug": "questions",
     "group": "reference",
     "title": "Solve common problems",
@@ -547,26 +667,26 @@
         "title": "An ability does not work",
         "list": [
           "Abilities arrive one at a time during transformation. Check the [stage you have reached](wiki/transformation#stages).",
-          "For double-jump, eat first, check that it is enabled, then jump from the ground and press Jump again promptly.",
+          "For a [double jump](wiki/abilities#agility), check that it’s enabled and you have more than three drumsticks on your hunger bar. Start on solid ground.",
           "For manual vision, [assign its key](wiki/settings#keys). Scent requires full cat form and three seconds of crouching."
         ],
         "paragraphs": [
-          "If your extra running speed has disappeared, check for [Heavy Ears or Heavy Fur](wiki/abilities#wetness). Leave the water or rain and wait 10 seconds."
+          "Lost your speed bonus or can’t sprint in water as a cat? Stay out of water and rain for 10 seconds. You can also [prevent Heavy Ears and Heavy Fur](wiki/abilities#wetness) with enchanted armour."
         ]
       },
       {
         "id": "milk",
         "title": "What happens if I drink milk?",
         "paragraphs": [
-          "Milk does not reverse transformation or remove feline abilities. It causes poison during early transformation and nausea in neko form.",
-          "It does remove temporary effects such as Sweetness and Crystallization. This makes it useful after the [stopping injection](wiki/transformation#stabilize)."
+          "Milk won’t reverse the transformation or remove your abilities. While you’re transforming, it gives you Poison for 30 seconds. Once you stop the process as a neko or finish turning into a cat, it gives you Nausea for 10 seconds instead.",
+          "Milk still removes Crystalline Sweetness and Crystallization. Keep a bucket handy for the [Crystallizing Injection](wiki/transformation#stabilize)."
         ]
       },
       {
         "id": "stop",
         "title": "The stopping dose did not work",
         "paragraphs": [
-          "Use the filled Crystallizing Injection during Cat Transformation, before you become a full cat. If you drank Sweet Amethyst instead, [prepare the injection](wiki/transformation#prepare-stabilizer) from it at the pneumatic stand."
+          "Use the Crystallizing Injection while the Cat Transformation effect is active. If you’ve already become a cat, it’s too late. [Prepare the injection](wiki/transformation#prepare-stabilizer) at the pneumatic stand before you start the final stage."
         ]
       }
     ],

@@ -7,6 +7,7 @@ export interface ArticleSection {
   id: string;
   title: string;
   paragraphs?: string[];
+  commands?: { example: string; description: string }[];
   list?: string[];
   ordered?: boolean;
   process?: 'centrifuge' | 'injection' | 'stabilizer';
